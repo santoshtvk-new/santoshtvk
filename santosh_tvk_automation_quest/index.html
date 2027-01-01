@@ -1,0 +1,120 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Santosh TVK | Automation Quest</title>
+  <meta
+    name="description"
+    content="A playable career quest for Santosh TVK, covering education, embedded systems, enterprise automation, AI-first quality, and Pynfinity."
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="shell">
+    <section class="hero-card">
+      <div class="hero-copy">
+        <p class="eyebrow">Interactive Career Map</p>
+        <h1>Automation Quest: School Roots to AI-First Quality</h1>
+        <p class="subtitle">
+          A playable timeline based on Santosh TVK's actual path through ICSE foundations, EEE systems thinking,
+          customer operations, industrial execution, embedded defense systems, Android and audio automation, clinical
+          QA platforms, finance automation, and Pynfinity.
+        </p>
+
+        <div class="hero-actions">
+          <a class="cta cta-primary" href="../index.html">Back to Portfolio</a>
+          <a class="cta cta-secondary" href="../Profile.pdf" target="_blank" rel="noreferrer">Open Profile PDF</a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-pill">
+            <span>Quest Size</span>
+            <strong>11 stages</strong>
+          </div>
+          <div class="stat-pill">
+            <span>Reward Types</span>
+            <strong>Skills, company wins, education gems</strong>
+          </div>
+          <div class="stat-pill">
+            <span>Ending</span>
+            <strong>Pynfinity + AI quality systems</strong>
+          </div>
+        </div>
+      </div>
+
+      <aside class="mission-panel">
+        <strong>Controls</strong>
+        <span>Left / Right or A / D: Move</span>
+        <span>Up / W / Space: Jump</span>
+        <span>Collect stage gems tied to actual capabilities gained at each milestone.</span>
+        <span>Jump on blockers such as flaky tests, downtime, production fires, and data drift.</span>
+      </aside>
+    </section>
+
+    <section class="game-layout">
+      <section class="game-wrap">
+        <div class="hud">
+          <div><span class="label">Score</span><strong id="score">0</strong></div>
+          <div><span class="label">Stage</span><strong id="stageName">Start</strong></div>
+          <div><span class="label">Gems</span><strong id="gems">0 / 0</strong></div>
+          <div><span class="label">Lives</span><strong id="lives">3</strong></div>
+          <button id="restartBtn" type="button">Restart Quest</button>
+        </div>
+
+        <canvas id="game" width="1360" height="620" aria-label="Santosh TVK career platform game"></canvas>
+
+        <div class="mobile-controls">
+          <button data-key="left" type="button">Left</button>
+          <button data-key="jump" type="button">Jump</button>
+          <button data-key="right" type="button">Right</button>
+        </div>
+
+        <div id="toast" class="toast show">
+          <strong>Mission:</strong> Cross every milestone, collect the right skill gems, and convert blockers into progress.
+        </div>
+      </section>
+
+      <aside class="insight-panel">
+        <section class="panel-card">
+          <h2>Quest Brief</h2>
+          <p>
+            This game translates Santosh's profile into a single journey: each milestone unlocks the skills that
+            actually became valuable at that point in his career.
+          </p>
+        </section>
+
+        <section class="panel-card">
+          <h2>Reward Legend</h2>
+          <div class="legend-list">
+            <div><span class="legend-dot legend-edu"></span><b>Education</b><small>ICSE, EEE, M.Tech, Simulink</small></div>
+            <div><span class="legend-dot legend-skill"></span><b>Core Skills</b><small>Python, SQL, Robot, Linux, Databricks</small></div>
+            <div><span class="legend-dot legend-company"></span><b>Delivery Wins</b><small>Execution, reporting, CI/CD, validation</small></div>
+            <div><span class="legend-dot legend-ai"></span><b>AI / Platform</b><small>ML, NLP, Pynfinity, mentoring</small></div>
+          </div>
+        </section>
+
+        <section class="panel-card">
+          <h2>Stage Progression</h2>
+          <div id="legendStages" class="stage-list"></div>
+        </section>
+      </aside>
+    </section>
+
+    <section class="timeline-panel">
+      <div class="timeline-heading">
+        <div>
+          <p class="eyebrow">Milestones</p>
+          <h2>Career stages used in this quest</h2>
+        </div>
+        <p class="timeline-copy">
+          The timeline below mirrors the quest map, including the reward gems earned at each stage.
+        </p>
+      </div>
+      <div id="timeline" class="timeline-grid"></div>
+    </section>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,511 @@
+const portfolioData = {
+  projects: [
+    {
+      index: "01",
+      title: "Pynfinity",
+      subtitle: "Founder & Architect",
+      summary:
+        "A flagship platform reflecting an ecosystem of Python references, developer utilities, and learning resources for modern builders.",
+      highlights: [
+        "Architected a developer resource hub using Python and practical web technologies",
+        "Integrated interactive learning tools and automation-friendly reference modules",
+        "Evolving the platform toward AI-ready support utilities",
+      ],
+      tags: ["platform", "ai", "mobile"],
+      href: "https://pynfinity.com",
+    },
+    {
+      index: "02",
+      title: "Custom Interaction Engine",
+      subtitle: "Automation Innovation",
+      summary:
+        "A browser interaction recorder and replay engine built to capture complex flows for repeatable testing and reliable debugging.",
+      highlights: [
+        "Reduced bug reproduction friction across agile teams",
+        "Focused on replay fidelity and autonomous testing potential",
+        "Demonstrates product thinking beyond standard tooling",
+      ],
+      tags: ["automation", "platform"],
+    },
+    {
+      index: "03",
+      title: "Regex Lab & Evaluation Portal",
+      subtitle: "Full-Stack Utility",
+      summary:
+        "A dual-purpose utility for regular-expression debugging and technical evaluation with dynamic scoring and structured question flows.",
+      highlights: [
+        "Real-time regex visualization and feedback",
+        "JSON-driven coding and MCQ assessments",
+        "Useful for interview workflows and developer education",
+      ],
+      tags: ["platform", "automation"],
+    },
+    {
+      index: "04",
+      title: "REST Architecture Showcase",
+      subtitle: "Backend Engineering",
+      summary:
+        "A Python and Flask sandbox demonstrating sound API design, request handling, and online code execution patterns.",
+      highlights: [
+        "Secure multi-method API handling",
+        "Integrated Python experimentation patterns",
+        "Useful as a blueprint for scalable utility development",
+      ],
+      tags: ["platform", "automation"],
+    },
+    {
+      index: "05",
+      title: "Automation Quest",
+      subtitle: "Interactive Career Experience",
+      summary:
+        "A profile-driven HTML5 platform game that turns Santosh's education, companies, and skill progression into a playable automation journey.",
+      highlights: [
+        "Maps real milestones from school to S&P Global and Pynfinity",
+        "Uses stage-specific gems for embedded, Python, QA, data, and AI capabilities",
+        "Connects directly with the portfolio as an interactive case study",
+      ],
+      tags: ["platform", "automation", "ai"],
+      href: "santosh_tvk_automation_quest/index.html",
+    },
+  ],
+  skills: [
+    {
+      title: "Automation Architecture",
+      summary:
+        "End-to-end framework design across UI, API, and database layers in mission-critical environments.",
+      items: [
+        { name: "Python Automation", level: 95 },
+        { name: "Robot Framework", level: 90 },
+        { name: "Pytest & SQL", level: 85 },
+        { name: "CI/CD", level: 80 },
+      ],
+    },
+    {
+      title: "Backend and Tooling",
+      summary:
+        "Developer-centric software and robust internal tools built with practical architectural choices.",
+      items: [
+        { name: "Flask & REST APIs", level: 85 },
+        { name: "GraphQL & Postman", level: 80 },
+        { name: "Docker & Linux", level: 75 },
+        { name: "Product Design", level: 70 },
+      ],
+    },
+    {
+      title: "Data & AI Insights",
+      summary:
+        "Using data analysis and AI awareness to drive stronger automation and smarter engineering decisions.",
+      items: [
+        { name: "Pandas & NumPy", level: 80 },
+        { name: "Data Visualization", level: 75 },
+        { name: "ML Models", level: 70 },
+        { name: "Agentic AI / NLP", level: 65 },
+      ],
+    },
+    {
+      title: "Embedded & Systems",
+      summary:
+        "A foundation grounded in hardware-software co-design, simulation, and system integrity.",
+      items: [
+        { name: "Embedded C/C++", level: 80 },
+        { name: "RTOS Concepts", level: 75 },
+        { name: "FPGA & Simulators", level: 70 },
+        { name: "Security Curiosity", level: 60 },
+      ],
+    },
+  ],
+  experience: [
+    {
+      company: "S&P Global",
+      role: "Senior QA Automation Engineer",
+      period: "2024 - Present",
+      summary:
+        "Leading automation strategy for internal ratings applications across dynamic financial environments.",
+      highlights: [
+        "Modernized automation with Python, SQL, Azure Key Vaults, and Databricks",
+        "Automated critical end-to-end financial projects with document and Oracle validation",
+        "Built custom UI helpers for faster report validation",
+      ],
+    },
+    {
+      company: "Signant Health",
+      role: "Senior Test Automation Engineer",
+      period: "2021 - 2023",
+      summary:
+        "Architected multiple clinical-trial automation frameworks for patient-facing healthcare systems.",
+      highlights: [
+        "Built full-stack automation with Robot Framework, Python, and Azure Cosmos DB",
+        "Integrated REST and GraphQL flows into CI/CD pipelines",
+        "Improved reporting through Jira, Teams, and email automation",
+      ],
+    },
+    {
+      company: "Qualcomm (via Votarytech)",
+      role: "Software Engineer",
+      period: "2019 - 2021",
+      summary:
+        "Worked on multimedia validation and Linux/Android IoT target reliability with Python-led automation.",
+      highlights: [
+        "Validated playback, recording, and voice latency behavior",
+        "Automated Android targets using Python and Android-JDK integrations",
+        "Supported sound-quality and speech-data analysis work",
+      ],
+    },
+    {
+      company: "DRDL (Aerospace / Defense)",
+      role: "Embedded Software Engineer",
+      period: "2016 - 2019",
+      summary:
+        "Contributed to real-time flight simulation and embedded engineering work for defense applications.",
+      highlights: [
+        "Supported 6-DOF simulation-unit development using Python, Embedded C, and Qt",
+        "Worked with FPGA-oriented tooling and aerospace analysis workflows",
+        "Built utilities for telemetry and engineering visibility",
+      ],
+    },
+  ],
+  education: [
+    {
+      institution: "BITS Pilani (WILP)",
+      degree: "Master's in Embedded Systems",
+      period: "2018 - 2020",
+      description:
+        "Thesis on acoustic noise and echo cancellation for smart-assistance devices using the LMS algorithm in Simulink.",
+    },
+    {
+      institution: "GMRIT (JNTUK)",
+      degree: "Bachelor's in Electrical and Electronics Engineering",
+      period: "2010 - 2014",
+      description:
+        "Project on a horizontal-axis wind turbine with monopole structure and multi-generator system.",
+    },
+  ],
+};
+
+const projectGrid = document.querySelector("#project-grid");
+const projectSpotlight = document.querySelector("#projectSpotlight");
+const skillGrid = document.querySelector("#skill-grid");
+const timeline = document.querySelector("#timeline");
+const educationGrid = document.querySelector("#education-grid");
+const filterChips = Array.from(document.querySelectorAll(".filter-chip"));
+const menuButton = document.querySelector(".menu-fab");
+const offcanvas = document.querySelector("#heritageMenu");
+const offcanvasBackdrop = document.querySelector(".offcanvas-backdrop");
+const closeMenuButton = document.querySelector("[data-menu-close]");
+const navLinks = Array.from(document.querySelectorAll('.sidebar-nav .nav-link, .mobile-nav .nav-link'));
+const sections = Array.from(document.querySelectorAll("main section[id]"));
+
+function createElement(tag, className, text) {
+  const element = document.createElement(tag);
+  if (className) {
+    element.className = className;
+  }
+  if (typeof text === "string") {
+    element.textContent = text;
+  }
+  return element;
+}
+
+function createList(items, className) {
+  const list = createElement("ul", className);
+  items.forEach((item) => {
+    list.appendChild(createElement("li", "", item));
+  });
+  return list;
+}
+
+function createTagList(tags, className) {
+  const wrapper = createElement("div", className);
+  tags.forEach((tag) => {
+    wrapper.appendChild(createElement("span", "", tag));
+  });
+  return wrapper;
+}
+
+function createProjectLink(href, label, className) {
+  if (!href) {
+    return null;
+  }
+
+  const link = createElement("a", className, label);
+  link.href = href;
+  link.target = "_blank";
+  link.rel = "noreferrer";
+  return link;
+}
+
+function renderSpotlight(project) {
+  projectSpotlight.replaceChildren();
+
+  projectSpotlight.appendChild(createElement("span", "spotlight-meta", project.index));
+  projectSpotlight.appendChild(createElement("h3", "", project.title));
+  projectSpotlight.appendChild(createElement("p", "spotlight-subtitle", project.subtitle));
+  projectSpotlight.appendChild(createElement("p", "", project.summary));
+  projectSpotlight.appendChild(createList(project.highlights, "project-highlights"));
+  projectSpotlight.appendChild(createTagList(project.tags, "spotlight-tags"));
+
+  const link = createProjectLink(project.href, "Visit project", "spotlight-link");
+  if (link) {
+    projectSpotlight.appendChild(link);
+  }
+}
+
+function renderProjects(filter = "all") {
+  const filtered =
+    filter === "all"
+      ? portfolioData.projects
+      : portfolioData.projects.filter((project) => project.tags.includes(filter));
+
+  projectGrid.replaceChildren();
+  renderSpotlight(filtered[0] || portfolioData.projects[0]);
+
+  filtered.forEach((project) => {
+    const column = createElement("div", "col-md-6");
+    const article = createElement("article", "project-item reveal-up");
+
+    article.appendChild(createElement("span", "project-index", project.index));
+    article.appendChild(createElement("h3", "project-title", project.title));
+    article.appendChild(createElement("p", "project-subtitle", project.subtitle));
+    article.appendChild(createElement("p", "", project.summary));
+    article.appendChild(createList(project.highlights, "project-highlights"));
+    article.appendChild(createTagList(project.tags, "project-tags"));
+
+    const link = createProjectLink(project.href, "Open project", "project-link");
+    if (link) {
+      article.appendChild(link);
+    }
+
+    column.appendChild(article);
+    projectGrid.appendChild(column);
+  });
+
+  observeReveal();
+}
+
+function renderSkills() {
+  skillGrid.replaceChildren();
+
+  portfolioData.skills.forEach((skill) => {
+    const column = createElement("div", "col-lg-6");
+    const article = createElement("article", "skill-item reveal-up");
+    const bars = createElement("div", "skill-bars");
+
+    article.appendChild(createElement("h3", "", skill.title));
+    article.appendChild(createElement("p", "skill-summary", skill.summary));
+
+    skill.items.forEach((item) => {
+      const row = createElement("div", "skill-row");
+      const header = document.createElement("header");
+      const track = createElement("div", "bar-track");
+      const fill = createElement("div", "bar-fill");
+
+      fill.dataset.level = item.level;
+      header.appendChild(createElement("span", "", item.name));
+      header.appendChild(createElement("span", "", `${item.level}%`));
+      track.appendChild(fill);
+      row.appendChild(header);
+      row.appendChild(track);
+      bars.appendChild(row);
+    });
+
+    article.appendChild(bars);
+    column.appendChild(article);
+    skillGrid.appendChild(column);
+  });
+}
+
+function renderTimeline() {
+  timeline.replaceChildren();
+
+  portfolioData.experience.forEach((item) => {
+    const article = createElement("article", "timeline-item reveal-up");
+    const meta = createElement("div", "timeline-meta");
+    const body = createElement("div", "timeline-body");
+
+    meta.appendChild(createElement("span", "", item.period));
+    meta.appendChild(createElement("strong", "", item.company));
+    body.appendChild(createElement("h3", "", item.role));
+    body.appendChild(createElement("p", "", item.summary));
+    body.appendChild(createList(item.highlights, "timeline-highlights"));
+
+    article.appendChild(meta);
+    article.appendChild(body);
+    timeline.appendChild(article);
+  });
+}
+
+function renderEducation() {
+  educationGrid.replaceChildren();
+
+  portfolioData.education.forEach((item) => {
+    const column = createElement("div", "col-lg-6");
+    const article = createElement("article", "education-item reveal-up");
+
+    article.appendChild(createElement("h3", "", item.institution));
+    article.appendChild(createElement("p", "project-subtitle", `${item.degree} | ${item.period}`));
+    article.appendChild(createElement("p", "", item.description));
+
+    column.appendChild(article);
+    educationGrid.appendChild(column);
+  });
+}
+
+function animateCounters() {
+  document.querySelectorAll(".counter").forEach((counter) => {
+    const target = Number(counter.dataset.target || "0");
+    const startTime = performance.now();
+    const duration = 1400;
+
+    function tick(now) {
+      const progress = Math.min((now - startTime) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      counter.textContent = String(Math.ceil(target * eased));
+
+      if (progress < 1) {
+        requestAnimationFrame(tick);
+      }
+    }
+
+    requestAnimationFrame(tick);
+  });
+}
+
+function animateSkillBars() {
+  document.querySelectorAll(".bar-fill").forEach((bar) => {
+    bar.style.width = `${bar.dataset.level || 0}%`;
+  });
+}
+
+let revealObserver;
+
+function observeReveal() {
+  const revealElements = document.querySelectorAll(".reveal-up");
+
+  if (!("IntersectionObserver" in window)) {
+    revealElements.forEach((element) => element.classList.add("is-visible"));
+    return;
+  }
+
+  if (!revealObserver) {
+    revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.18 }
+    );
+  }
+
+  revealElements.forEach((element) => {
+    if (!element.classList.contains("is-visible")) {
+      revealObserver.observe(element);
+    }
+  });
+}
+
+function setActiveNav(id) {
+  navLinks.forEach((link) => {
+    const isActive = link.getAttribute("href") === `#${id}`;
+    link.classList.toggle("active", isActive);
+  });
+}
+
+function syncDesktopNav() {
+  const scrollPosition = window.scrollY + 140;
+  let activeId = sections[0] ? sections[0].id : "";
+
+  sections.forEach((section) => {
+    const top = section.offsetTop;
+    const bottom = top + section.offsetHeight;
+
+    if (scrollPosition >= top && scrollPosition < bottom) {
+      activeId = section.id;
+    }
+  });
+
+  if (activeId) {
+    setActiveNav(activeId);
+  }
+}
+
+function setMenuState(isOpen) {
+  document.body.classList.toggle("offcanvas-open", isOpen);
+  offcanvas.classList.toggle("is-open", isOpen);
+  offcanvas.setAttribute("aria-hidden", String(!isOpen));
+  menuButton.setAttribute("aria-expanded", String(isOpen));
+  offcanvasBackdrop.hidden = !isOpen;
+}
+
+function closeMenu() {
+  setMenuState(false);
+}
+
+function openMenu() {
+  setMenuState(true);
+}
+
+function bindEvents() {
+  filterChips.forEach((chip) => {
+    chip.addEventListener("click", () => {
+      filterChips.forEach((item) => item.classList.remove("is-active"));
+      chip.classList.add("is-active");
+      renderProjects(chip.dataset.filter || "all");
+    });
+  });
+
+  window.addEventListener("scroll", syncDesktopNav, { passive: true });
+  window.addEventListener("resize", () => {
+    if (window.innerWidth >= 992) {
+      closeMenu();
+    }
+  });
+
+  menuButton.addEventListener("click", () => {
+    const isOpen = offcanvas.classList.contains("is-open");
+    if (isOpen) {
+      closeMenu();
+      return;
+    }
+    openMenu();
+  });
+
+  closeMenuButton.addEventListener("click", closeMenu);
+  offcanvasBackdrop.addEventListener("click", closeMenu);
+
+  navLinks.forEach((link) => {
+    link.addEventListener("click", () => {
+      if (window.innerWidth < 992) {
+        closeMenu();
+      }
+    });
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      closeMenu();
+    }
+  });
+}
+
+function init() {
+  renderProjects();
+  renderSkills();
+  renderTimeline();
+  renderEducation();
+  observeReveal();
+  animateCounters();
+  animateSkillBars();
+  syncDesktopNav();
+  bindEvents();
+
+  const currentYear = document.querySelector("#current-year");
+  if (currentYear) {
+    currentYear.textContent = String(new Date().getFullYear());
+  }
+}
+
+document.addEventListener("DOMContentLoaded", init);
