@@ -1,11 +1,24 @@
 const portfolioData = {
   projects: [
     {
-      index: "01",
+      index: "01", title: "py4quality", subtitle: "Python package · Browser automation",
+      summary: "I built a Python library that drives Chromium directly through the Chrome DevTools Protocol.",
+      highlights: ["Install with pip install py4quality and import pyquality", "Use tap and write or familiar click and fill aliases", "Run without a Selenium or Playwright runtime"],
+      tags: ["automation", "platform"], href: "https://pypi.org/project/py4quality/",
+      source: "https://github.com/santoshtvk-new/Pyquality"
+    },
+    {
+      index: "02", title: "MMM", subtitle: "Monthly Money Management",
+      summary: "A Flask and SQLAlchemy app for tracking salary cycles, loans and investments.",
+      highlights: ["Import CSV transactions and review dashboard trends", "Manage accounts with encrypted financial fields"],
+      tags: ["platform"], href: "https://github.com/santoshtvk-new/MMM"
+    },
+    {
+      index: "03",
       title: "Pynfinity",
-      subtitle: "Founder & Architect",
+      subtitle: "Founder & solo developer",
       summary:
-        "A flagship platform reflecting an ecosystem of Python references, developer utilities, and learning resources for modern builders.",
+        "I built a Flask knowledge platform with 200+ technical posts and 6+ developer tools.",
       highlights: [
         "Architected a developer resource hub using Python and practical web technologies",
         "Integrated interactive learning tools and automation-friendly reference modules",
@@ -15,7 +28,7 @@ const portfolioData = {
       href: "https://pynfinity.com",
     },
     {
-      index: "02",
+      index: "04",
       title: "Custom Interaction Engine",
       subtitle: "Automation Innovation",
       summary:
@@ -28,7 +41,7 @@ const portfolioData = {
       tags: ["automation", "platform"],
     },
     {
-      index: "03",
+      index: "05",
       title: "Regex Lab & Evaluation Portal",
       subtitle: "Full-Stack Utility",
       summary:
@@ -41,7 +54,7 @@ const portfolioData = {
       tags: ["platform", "automation"],
     },
     {
-      index: "04",
+      index: "06",
       title: "REST Architecture Showcase",
       subtitle: "Backend Engineering",
       summary:
@@ -54,16 +67,11 @@ const portfolioData = {
       tags: ["platform", "automation"],
     },
     {
-      index: "05",
-      title: "Automation Quest",
-      subtitle: "Interactive Career Experience",
-      summary:
-        "A profile-driven HTML5 platform game that turns Santosh's education, companies, and skill progression into a playable automation journey.",
-      highlights: [
-        "Maps real milestones from school to S&P Global and Pynfinity",
-        "Uses stage-specific gems for embedded, Python, QA, data, and AI capabilities",
-        "Connects directly with the portfolio as an interactive case study",
-      ],
+      index: "07",
+      title: "Career Atlas",
+      subtitle: "Interactive career map",
+      summary: "Explore my engineering work in 11 chapters, from wind turbines to Python developer tools.",
+      highlights: ["Choose any of five destinations", "Take a guided 60-second tour"],
       tags: ["platform", "automation", "ai"],
       href: "santosh_tvk_automation_quest/index.html",
     },
@@ -128,15 +136,15 @@ const portfolioData = {
       highlights: [
         "Modernized automation with Python, SQL, Azure Key Vaults, and Databricks",
         "Automated critical end-to-end financial projects with document and Oracle validation",
-        "Built custom UI helpers for faster report validation",
+        "Built 7+ Python utilities that reduced manual testing effort by 35%","Mentored 25+ QA engineers in framework design and reusable Python libraries",
       ],
     },
     {
       company: "Signant Health",
-      role: "Senior Test Automation Engineer",
+      role: "Software Automation Engineer",
       period: "2021 - 2023",
       summary:
-        "Architected multiple clinical-trial automation frameworks for patient-facing healthcare systems.",
+        "Designed and delivered 6+ end-to-end automation frameworks for clinical trials.",
       highlights: [
         "Built full-stack automation with Robot Framework, Python, and Azure Cosmos DB",
         "Integrated REST and GraphQL flows into CI/CD pipelines",
@@ -144,7 +152,7 @@ const portfolioData = {
       ],
     },
     {
-      company: "Qualcomm (via Votarytech)",
+      company: "Qualcomm / Votary Softech Solutions",
       role: "Software Engineer",
       period: "2019 - 2021",
       summary:
@@ -157,7 +165,7 @@ const portfolioData = {
     },
     {
       company: "DRDL (Aerospace / Defense)",
-      role: "Embedded Software Engineer",
+      role: "Embedded / Project Engineer",
       period: "2016 - 2019",
       summary:
         "Contributed to real-time flight simulation and embedded engineering work for defense applications.",
@@ -167,11 +175,16 @@ const portfolioData = {
         "Built utilities for telemetry and engineering visibility",
       ],
     },
+    {
+      company: "Galada Power & Telecommunication", role: "Executive Engineer", period: "2015 - 2016",
+      summary: "Supervised a cross-functional team of 25–30 people in Silvassa.",
+      highlights: ["Coordinated production targets and resolved technical issues to reduce plant downtime"]
+    },
   ],
   education: [
     {
       institution: "BITS Pilani (WILP)",
-      degree: "Master's in Embedded Systems",
+      degree: "M.Tech in Embedded Engineering",
       period: "2018 - 2020",
       description:
         "Thesis on acoustic noise and echo cancellation for smart-assistance devices using the LMS algorithm in Simulink.",
@@ -264,13 +277,18 @@ function projectPreview(project) {
     button.onclick = callback;
     box.appendChild(button);
   };
-  if (project.index === "01") {
+  if (project.title === "py4quality") {
+    action("Install", () => output.textContent = "pip install py4quality");
+    action("Import", () => output.textContent = "from pyquality.browser import Browser");
+  } else if (project.title === "MMM") {
+    action("Sample budget", () => output.textContent = "Salary ₹60,000 − expenses ₹42,000 = ₹18,000 left");
+  } else if (project.index === "03") {
     for (const [topic, snippet] of Object.entries({
       Lists: "squares = [x*x for x in range(4)]\n# [0, 1, 4, 9]",
       Pytest: "def test_total():\n    assert sum([2, 3]) == 5",
       Pandas: 'df.groupby("team").size()'
     })) action(topic, () => output.textContent = snippet);
-  } else if (project.index === "02") {
+  } else if (project.index === "04") {
     const log = [];
     for (const label of ["Open", "Search", "Save"]) action(label, () => {
       if (log.length < 8) log.push(label);
@@ -287,7 +305,7 @@ function projectPreview(project) {
       box.querySelectorAll("button").forEach(b => b.disabled = false);
     });
     action("Clear", () => { log.length = 0; output.textContent = ""; });
-  } else if (project.index === "03") {
+  } else if (project.index === "05") {
     const input = document.createElement("input");
     input.setAttribute("aria-label", "Find numbers in text");
     input.maxLength = 120;
@@ -296,12 +314,12 @@ function projectPreview(project) {
       (input.value.match(/\d+/g) || ["None"]).join(", ");
     input.oninput();
     box.appendChild(input);
-  } else if (project.index === "04") {
+  } else if (project.index === "06") {
     for (const id of [42,99]) action("GET /jobs/" + id, () => {
       output.textContent = id === 42 ? 'Mock 200 OK\n{"state":"done"}' : 'Mock 404\n{"error":"Unknown job"}';
     });
   } else {
-    box.appendChild(createProjectLink(project.href, "Start chapter one →", "project-link"));
+    box.appendChild(createProjectLink(project.href, "Explore the map →", "project-link"));
   }
   box.appendChild(output);
   return box;
@@ -328,6 +346,7 @@ function renderProjects(filter = "all") {
     article.appendChild(createTagList(project.tags, "project-tags"));
 
     article.appendChild(projectPreview(project));
+    if (project.source) article.appendChild(createProjectLink(project.source, "GitHub source ↗  ", "project-link"));
     const link = createProjectLink(project.href, "Open project", "project-link");
     if (link) {
       article.appendChild(link);
@@ -556,4 +575,5 @@ function init() {
 }
 
 document.addEventListener("DOMContentLoaded", init);
+
 
