@@ -190,7 +190,7 @@
   const platforms = [
     { x: 0, y: 560, w: 860, h: 80 }, { x: 940, y: 560, w: 760, h: 80 }, { x: 1780, y: 560, w: 720, h: 80 },
     { x: 2580, y: 560, w: 720, h: 80 }, { x: 3380, y: 560, w: 760, h: 80 }, { x: 4220, y: 560, w: 760, h: 80 },
-    { x: 5060, y: 560, w: 760, h: 80 }, { x: 5900, y: 560, w: 820, h: 80 },
+    { x: 5060, y: 560, w: 760, h: 80 }, { x: 5900, y: 560, w: 1120, h: 80 },
     { x: 520, y: 440, w: 210, h: 22 }, { x: 1100, y: 390, w: 220, h: 22 }, { x: 1600, y: 430, w: 210, h: 22 },
     { x: 2200, y: 384, w: 230, h: 22 }, { x: 2800, y: 414, w: 210, h: 22 }, { x: 3390, y: 376, w: 240, h: 22 },
     { x: 4010, y: 430, w: 220, h: 22 }, { x: 4620, y: 390, w: 220, h: 22 }, { x: 5240, y: 426, w: 230, h: 22 },
@@ -240,6 +240,8 @@
   }
 
   function updateHud() {
+    badge.textContent = won ? "Quest complete ✦" :
+      milestones.filter(m => m.done).length + "/11 chapters" + (shield ? " · Shield ready" : "");
     scoreEl.textContent = String(score);
     stageEl.textContent = currentMilestone;
     gemsEl.textContent = `${collectedGems} / ${totalGems}`;
@@ -279,7 +281,51 @@
     });
   }
 
+  const pause = document.getElementById("pause");
+  const restore = document.getElementById("restore");
+  const badge = document.getElementById("badge");
+  const saveKey = "tvk.quest.v2";
+  let shield = false, paused = false, checkpoint;
+  try {
+    const data = JSON.parse(localStorage.getItem(saveKey));
+    if (data && Number.isInteger(data.stage) && milestones[data.stage] &&
+        Array.isArray(data.gems) && Array.isArray(data.cleared) && Number.isFinite(data.score)) {
+      checkpoint = data;
+      restore.disabled = false;
+    }
+  } catch { /* Private mode can disable storage. */ }
+
+  function setPaused(value) {
+    paused = value;
+    keys.left = keys.right = keys.jump = false;
+    pause.textContent = paused ? "Resume" : "Pause";
+  }
+  pause.onclick = () => setPaused(!paused);
+  window.addEventListener("blur", () => setPaused(true));
+  restore.onclick = () => {
+    if (!checkpoint) return;
+    reset();
+    const stage = milestones[checkpoint.stage];
+    milestones.forEach((m,i) => m.done = i <= checkpoint.stage);
+    currentMilestone = stage.name;
+    score = checkpoint.score;
+    gems.forEach((g,i) => g.collected = checkpoint.gems[i] === true);
+    enemies.forEach((e,i) => e.alive = !checkpoint.cleared[i]);
+    collectedGems = gems.filter(g => g.collected).length;
+    const floors = platforms.filter(p => p.y === 560);
+    const floor = floors.find(p => p.x+p.w > stage.x+60) || floors.at(-1);
+    player.x = Math.max(floor.x+8,stage.x);
+    player.invincible = 100;
+    shield = true;
+    markActiveStage();
+    updateHud();
+    showToast("<strong>Checkpoint restored</strong> · " + stage.name);
+  };
+
   function reset() {
+    setPaused(false);
+    shield = false;
+    player.onGround = false;
     player.x = 70;
     player.y = 430;
     player.vx = 0;
@@ -302,6 +348,13 @@
 
   function hitPlayer(reason) {
     if (player.invincible > 0 || gameOver || won) { return; }
+    if (shield) {
+      shield = false;
+      player.invincible = 90;
+      showToast("<strong>Exception shield</strong> · Blocked " + reason);
+      updateHud();
+      return;
+    }
     lives -= 1;
     player.invincible = 110;
     player.vx = -7 * player.facing;
@@ -319,6 +372,11 @@
     milestone.done = true;
     score += 240;
     currentMilestone = milestone.name;
+    shield = true;
+    checkpoint = {stage: milestones.indexOf(milestone), score,
+      gems: gems.map(g => g.collected), cleared: enemies.map(e => !e.alive)};
+    restore.disabled = false;
+    try { localStorage.setItem(saveKey, JSON.stringify(checkpoint)); } catch { /* In-memory retry */ }
     markActiveStage();
     updateHud();
     showToast(`<strong>${milestone.name}</strong><br>${milestone.title}<br><small>${milestone.detail}</small>`);
@@ -398,6 +456,7 @@
 
     if (player.x > world.width - 250) {
       won = true;
+      updateHud();
       score += 1000;
       updateHud();
       showToast("<strong>Quest complete</strong><br><small>From embedded systems to enterprise automation, AI curiosity, and Pynfinity. Return to the portfolio to continue the story.</small>");
@@ -409,60 +468,43 @@
 
   function sky() {
     const grad = ctx.createLinearGradient(0, 0, 0, H);
-    grad.addColorStop(0, "#7bc8ff");
-    grad.addColorStop(0.68, "#c8efff");
-    grad.addColorStop(1, "#f8ddb2");
+    const stage = milestones.filter(m => m.done).length;
+    const hue = [219,228,242,267,295,334,250,200,174,213,255,207][stage];
+    grad.addColorStop(0, "#060e24");
+    grad.addColorStop(.72, "hsl("+hue+",65%,45%)");
+    grad.addColorStop(1, "#ffb86b");
     ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, W, H);
-
+    ctx.fillRect(0,0,W,H);
     ctx.save();
-    ctx.translate(-cameraX * 0.18, 0);
-    drawSun(170, 110);
-    for (let i = 0; i < 12; i += 1) { drawCloud(130 + i * 420, 74 + (i % 3) * 34); }
-    ctx.restore();
-
-    ctx.save();
-    ctx.translate(-cameraX * 0.08, 0);
-    drawHills();
-    ctx.restore();
-  }
-
-  function drawSun(x, y) {
-    const sun = ctx.createRadialGradient(x, y, 12, x, y, 72);
-    sun.addColorStop(0, "rgba(255, 245, 180, 0.95)");
-    sun.addColorStop(1, "rgba(255, 245, 180, 0)");
-    ctx.fillStyle = sun;
-    ctx.beginPath();
-    ctx.arc(x, y, 72, 0, Math.PI * 2);
-    ctx.fill();
-  }
-
-  function drawCloud(x, y) {
-    ctx.fillStyle = "rgba(255,255,255,0.86)";
-    ctx.beginPath();
-    ctx.arc(x, y, 24, 0, Math.PI * 2);
-    ctx.arc(x + 28, y - 12, 32, 0, Math.PI * 2);
-    ctx.arc(x + 64, y, 26, 0, Math.PI * 2);
-    ctx.rect(x - 4, y, 78, 24);
-    ctx.fill();
-  }
-
-  function drawHills() {
-    ctx.fillStyle = "rgba(53, 95, 130, 0.25)";
-    for (let i = 0; i < 8; i += 1) {
-      const x = 140 + i * 460;
-      ctx.beginPath();
-      ctx.moveTo(x, 470);
-      ctx.quadraticCurveTo(x + 120, 320, x + 300, 470);
-      ctx.closePath();
-      ctx.fill();
+    const offset = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : cameraX;
+    for (let i=0;i<110;i++) {
+      ctx.fillStyle = i%4 ? "#ffffff99" : "#ffdf83";
+      ctx.fillRect((i*113+W-offset*.06)%W, (i*i*31)%360,2,2);
     }
+    const sun = W*.76-offset*.035;
+    ctx.fillStyle = "#ffdb88";
+    for (let y=-74;y<74;y+=8) {
+      const w = Math.sqrt(5476-y*y);
+      ctx.fillRect(sun-w,148+y,w*2,6);
+    }
+    for (let layer=1;layer<=3;layer++) {
+      const shift = offset*layer*.13;
+      const start = Math.floor(shift/80);
+      for (let i=start;i<start+W/80+2;i++) {
+        const x=i*80-shift, y=265+layer*58+Math.sin(i*13+stage)*80;
+        ctx.fillStyle=["","#293977","#192857","#0b1936"][layer];
+        ctx.fillRect(x,y,78,H-y);
+        ctx.fillStyle=stage%2 ? "#ffd66c66" : "#5ce4ff66";
+        for(let j=0;j<7;j++) ctx.fillRect(x+9,y+j*16+8,12+(i*j)%43,3);
+      }
+    }
+    ctx.restore();
   }
 
-  function drawBlock(x, y, w, h, color = "#7c4a22") {
+  function drawBlock(x, y, w, h, color = "#132342") {
     ctx.fillStyle = color;
     ctx.fillRect(x, y, w, h);
-    ctx.fillStyle = "rgba(255,255,255,0.14)";
+    ctx.fillStyle = "#69efff";
     ctx.fillRect(x, y, w, 8);
     ctx.strokeStyle = "rgba(0,0,0,0.22)";
     ctx.lineWidth = 2;
@@ -630,6 +672,15 @@
     enemies.forEach(drawEnemy);
     drawFinish();
     drawPlayer();
+    if (shield) {
+      ctx.save();
+      ctx.strokeStyle = "#75faff";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(player.x-cameraX+23,player.y+38,51,0,Math.PI*2);
+      ctx.stroke();
+      ctx.restore();
+    }
 
     if (gameOver || won) {
       ctx.fillStyle = "rgba(15,23,42,0.72)";
@@ -680,6 +731,7 @@
   }
 
   document.addEventListener("keydown", (event) => {
+    if (event.code === "Space" && event.target.tagName === "BUTTON") return;
     setKeyState(event.code, true);
     if (["ArrowUp", "KeyW", "Space"].includes(event.code)) { event.preventDefault(); }
   });
@@ -707,9 +759,15 @@
 
   restartBtn.addEventListener("click", reset);
 
-  function loop() {
-    physics();
-    render();
+  let previous = 0, lag = 0;
+  function loop(now = 0) {
+    lag += Math.min(80, now-previous);
+    previous = now;
+    while (lag >= 1000/60) {
+      if (!paused) physics();
+      lag -= 1000/60;
+    }
+    if (!paused) render();
     requestAnimationFrame(loop);
   }
 
@@ -717,3 +775,4 @@
   reset();
   loop();
 })();
+

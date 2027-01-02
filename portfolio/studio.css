@@ -1,0 +1,48 @@
+:root{color-scheme:dark;--base:#070f1e;--ink:#edf5ff;--muted:#adbed6;--panel:#0f1c30;--line:#829bc537;--maroon:#70dfff;--maroon-deep:var(--ink);--saffron:#ffd66c;--gold:var(--saffron);--leaf:var(--maroon);--shadow:none;--font-display:Arial,sans-serif;--sidebar-width:0px}
+:root.light{color-scheme:light;--base:#f5f8ff;--panel:white;--ink:#101f36;--muted:#405570;--maroon:#006282;--saffron:#875000}
+body{background:radial-gradient(ellipse at 76% 340px,#287afa20,transparent 520px),var(--base);color:var(--ink)}
+.heritage-canvas,.heritage-overlay,.grain-layer,.sidebar-copy,.sidebar-footer,.card-motif,.sidebar-kicker,.hero-metrics:before{display:none}
+.sidebar-shell{inset:12px 4% auto;width:auto;height:auto;padding:0;z-index:20}
+.sidebar-card,.sidebar-nav{flex-direction:row;align-items:center;margin:0;gap:.2rem}
+.sidebar-card{width:100%;justify-content:space-between;padding:10px 20px;backdrop-filter:blur(18px);background:color-mix(in srgb,var(--panel) 85%,transparent);border-radius:18px}
+.sidebar-title{margin:0;font-size:20px;white-space:nowrap}
+.sidebar-title:before{content:'</> ';color:var(--saffron);font: bold 19px monospace}
+.sidebar-nav .nav-link{padding:8px;font-size:14px}
+.content-shell,.site-footer{max-width:1240px;margin:auto;width:92%;padding:0}
+.section-space{scroll-margin-top:70px;padding:54px 0}
+.intro{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;padding-top:110px}
+.intro h2{font-size:clamp(44px,5.55vw,84px);line-height:1.02;letter-spacing:-.064em;margin:24px 0}
+.intro em{font-style:normal;color:var(--maroon)}
+.intro p{max-width:510px;color:var(--muted);font-size:18px;line-height:1.65}
+.intro .eyeline,.section-kicker,figcaption,small{font:600 12px/1.6 monospace;letter-spacing:.12em;color:var(--saffron)}
+figure{margin:0;min-width:0;background:radial-gradient(circle,#168eff1a,transparent 66%)}
+#loopArt{display:block;width:100%;aspect-ratio:1}
+figcaption{display:flex;align-items:center;justify-content:space-between;color:var(--muted)}
+.hero-metrics{grid-column:1/-1;margin-top:36px}
+.metric-card,.heritage-card,.spotlight-card,.timeline-item,.project-item,.skill-item,.education-item,.filter-ribbon,.project-tags span,.filter-chip,.quest-points span,.heritage-btn-secondary,.heritage-offcanvas,dialog,.bench>div,button,select,input{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:16px}
+button,input,select{padding:10px;font:inherit;border-radius:10px}
+button,select{cursor:pointer}
+button:hover,.project-item:hover,.timeline-item:hover{border-color:var(--maroon)}
+.heritage-btn-primary,.filter-chip.is-active,#run,.menu-fab{background:#ffda73;color:#081222}
+.heritage-btn-primary:hover,#run:hover{background:#79deff;color:#081222}
+.avatar{float:left;width:92px;aspect-ratio:1;border-radius:50%;object-fit:cover;margin:0 20px 10px 0}
+.bench{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.bench>div{padding:24px;min-width:0}
+#lab h2,.section-heading h2{font-size:clamp(32px,4vw,56px);letter-spacing:-.045em}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.8;color:var(--maroon)}
+.bench pre{min-height:108px}
+.tools{position:fixed;bottom:12px;right:14px;z-index:12;font:13px monospace}
+dialog::backdrop{background:#020918cc}
+dialog{width:min(92%,540px)}
+.site-footer{padding-bottom:70px}
+@media(max-width:991px){.intro,.bench{grid-template-columns:1fr}.intro{padding-top:90px}.intro h2{font-size:clamp(46px,10vw,78px)}figure{width:min(100%,480px);margin:auto}.content-shell{width:89%}.menu-fab{color:#081222}.hero-metrics{margin-top:20px}.section-space:not(.intro){padding:30px 0}}
+@media(prefers-reduced-motion:reduce){*,html{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.offcanvas{overflow:auto}
+.btn-close-white{color:var(--ink)}
+.skill-bars{display:flex;flex-wrap:wrap;gap:8px}
+.skill-bars span{padding:7px 10px;border-radius:8px;background:#489ada1a;color:var(--maroon)}
+.skill-item details{margin-top:18px;color:var(--muted)}
+summary{cursor:pointer;color:var(--ink)}
+.sidebar-card{height:auto}
+.hero-actions a{align-self:center}
+@media(max-width:400px){figcaption{letter-spacing:0;font-size:10px}.bench>div{padding:14px}}

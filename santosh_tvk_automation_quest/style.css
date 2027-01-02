@@ -122,3 +122,16 @@ canvas { width: 100%; height: auto; display: block; background: #8fd3ff; border-
   .hud > div { min-width: 98px; }
   #restartBtn { margin-left: 0; }
 }
+
+
+body {background:radial-gradient(ellipse at 70% 0,#153357,transparent 55%),#070f1e}
+.hero-card,.game-wrap,.timeline-panel,.panel-card {background:#0f1c30;border-color:#254369}
+h1,.timeline-panel h2,.panel-card h2 {font-family:Arial,sans-serif;letter-spacing:-.04em}
+h1 {color:#70dfff;font-size:clamp(36px,5vw,72px)}
+.controls {display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:0 0 14px}
+.controls button {background:#20355a;color:white;border:1px solid #5277a2;border-radius:10px;padding:10px 14px;cursor:pointer}
+.controls button:disabled {opacity:.55}
+#badge {font:14px monospace;color:#70dfff}
+.mobile-controls button {touch-action:none}
+@media(pointer:coarse){.mobile-controls{display:flex}}
+@media(max-width:550px){.hud>div{min-width:0;flex:1 1 40%}.timeline-grid{grid-template-columns:1fr}.game-wrap{min-width:0}}

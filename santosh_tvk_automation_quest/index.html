@@ -15,11 +15,9 @@
     <section class="hero-card">
       <div class="hero-copy">
         <p class="eyebrow">Interactive Career Map</p>
-        <h1>Automation Quest: School Roots to AI-First Quality</h1>
+        <h1>Automation Quest</h1>
         <p class="subtitle">
-          A playable timeline based on Santosh TVK's actual path through ICSE foundations, EEE systems thinking,
-          customer operations, industrial execution, embedded defense systems, Android and audio automation, clinical
-          QA platforms, finance automation, and Pynfinity.
+          Cross 11 chapters of Santosh’s career, from school circuits to Python automation. Collect skill gems and earn a shield at each milestone.
         </p>
 
         <div class="hero-actions">
@@ -27,20 +25,6 @@
           <a class="cta cta-secondary" href="../Profile.pdf" target="_blank" rel="noreferrer">Open Profile PDF</a>
         </div>
 
-        <div class="hero-stats">
-          <div class="stat-pill">
-            <span>Quest Size</span>
-            <strong>11 stages</strong>
-          </div>
-          <div class="stat-pill">
-            <span>Reward Types</span>
-            <strong>Skills, company wins, education gems</strong>
-          </div>
-          <div class="stat-pill">
-            <span>Ending</span>
-            <strong>Pynfinity + AI quality systems</strong>
-          </div>
-        </div>
       </div>
 
       <aside class="mission-panel">
@@ -62,6 +46,7 @@
           <button id="restartBtn" type="button">Restart Quest</button>
         </div>
 
+        <div class="controls"><button id="pause">Pause</button><button id="restore" disabled>Load checkpoint</button><span id="badge" aria-live="polite"></span></div>
         <canvas id="game" width="1360" height="620" aria-label="Santosh TVK career platform game"></canvas>
 
         <div class="mobile-controls">
@@ -118,3 +103,4 @@
   <script src="game.js"></script>
 </body>
 </html>
+

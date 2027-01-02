@@ -73,44 +73,48 @@ const portfolioData = {
       title: "Automation Architecture",
       summary:
         "End-to-end framework design across UI, API, and database layers in mission-critical environments.",
+      example: "Run the same financial validation across many datasets with Pytest and SQL.",
       items: [
-        { name: "Python Automation", level: 95 },
-        { name: "Robot Framework", level: 90 },
-        { name: "Pytest & SQL", level: 85 },
-        { name: "CI/CD", level: 80 },
+        { name: "Python Automation" },
+        { name: "Robot Framework" },
+        { name: "Pytest & SQL" },
+        { name: "CI/CD" },
       ],
     },
     {
       title: "Backend and Tooling",
       summary:
         "Developer-centric software and robust internal tools built with practical architectural choices.",
+      example: "Check request handling and response codes in the Flask REST showcase.",
       items: [
-        { name: "Flask & REST APIs", level: 85 },
-        { name: "GraphQL & Postman", level: 80 },
-        { name: "Docker & Linux", level: 75 },
-        { name: "Product Design", level: 70 },
+        { name: "Flask & REST APIs" },
+        { name: "GraphQL & Postman" },
+        { name: "Docker & Linux" },
+        { name: "Product Design" },
       ],
     },
     {
       title: "Data & AI Insights",
       summary:
         "Using data analysis and AI awareness to drive stronger automation and smarter engineering decisions.",
+      example: "Explore patterns in a dataset with Pandas before choosing a visualization or model.",
       items: [
-        { name: "Pandas & NumPy", level: 80 },
-        { name: "Data Visualization", level: 75 },
-        { name: "ML Models", level: 70 },
-        { name: "Agentic AI / NLP", level: 65 },
+        { name: "Pandas & NumPy" },
+        { name: "Data Visualization" },
+        { name: "ML Models" },
+        { name: "Agentic AI / NLP" },
       ],
     },
     {
       title: "Embedded & Systems",
       summary:
         "A foundation grounded in hardware-software co-design, simulation, and system integrity.",
+      example: "Trace timing issues across hardware and RTOS tasks in an embedded application.",
       items: [
-        { name: "Embedded C/C++", level: 80 },
-        { name: "RTOS Concepts", level: 75 },
-        { name: "FPGA & Simulators", level: 70 },
-        { name: "Security Curiosity", level: 60 },
+        { name: "Embedded C/C++" },
+        { name: "RTOS Concepts" },
+        { name: "FPGA & Simulators" },
+        { name: "Security Curiosity" },
       ],
     },
   ],
@@ -294,21 +298,13 @@ function renderSkills() {
     article.appendChild(createElement("p", "skill-summary", skill.summary));
 
     skill.items.forEach((item) => {
-      const row = createElement("div", "skill-row");
-      const header = document.createElement("header");
-      const track = createElement("div", "bar-track");
-      const fill = createElement("div", "bar-fill");
-
-      fill.dataset.level = item.level;
-      header.appendChild(createElement("span", "", item.name));
-      header.appendChild(createElement("span", "", `${item.level}%`));
-      track.appendChild(fill);
-      row.appendChild(header);
-      row.appendChild(track);
-      bars.appendChild(row);
+      bars.appendChild(createElement("span", "", item.name));
     });
-
     article.appendChild(bars);
+    const details = document.createElement("details");
+    details.appendChild(createElement("summary", "", "See an application"));
+    details.appendChild(createElement("p", "", skill.example));
+    article.appendChild(details);
     column.appendChild(article);
     skillGrid.appendChild(column);
   });
@@ -367,12 +363,6 @@ function animateCounters() {
     }
 
     requestAnimationFrame(tick);
-  });
-}
-
-function animateSkillBars() {
-  document.querySelectorAll(".bar-fill").forEach((bar) => {
-    bar.style.width = `${bar.dataset.level || 0}%`;
   });
 }
 
@@ -498,7 +488,7 @@ function init() {
   renderEducation();
   observeReveal();
   animateCounters();
-  animateSkillBars();
+
   syncDesktopNav();
   bindEvents();
 
@@ -509,3 +499,4 @@ function init() {
 }
 
 document.addEventListener("DOMContentLoaded", init);
+
