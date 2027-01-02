@@ -17,7 +17,7 @@
         <p class="eyebrow">Interactive Career Map</p>
         <h1>Automation Quest</h1>
         <p class="subtitle">
-          Cross 11 chapters of Santosh’s career, from school circuits to Python automation. Collect skill gems and earn a shield at each milestone.
+          Explore 11 career stages. Jump twice for a boost. Each milestone grants a shield and saves your progress.
         </p>
 
         <div class="hero-actions">
@@ -30,7 +30,7 @@
       <aside class="mission-panel">
         <strong>Controls</strong>
         <span>Left / Right or A / D: Move</span>
-        <span>Up / W / Space: Jump</span>
+        <span>Up / W / Space: Jump twice for a boost</span>
         <span>Collect stage gems tied to actual capabilities gained at each milestone.</span>
         <span>Jump on blockers such as flaky tests, downtime, production fires, and data drift.</span>
       </aside>
@@ -46,7 +46,7 @@
           <button id="restartBtn" type="button">Restart Quest</button>
         </div>
 
-        <div class="controls"><button id="pause">Pause</button><button id="restore" disabled>Load checkpoint</button><span id="badge" aria-live="polite"></span></div>
+        <div class="controls"><button id="pause">Pause</button><button id="restore" disabled>Load checkpoint</button><button id="audio" aria-pressed="false">Sound off</button><span id="badge" aria-live="polite"></span></div>
         <canvas id="game" width="1360" height="620" aria-label="Santosh TVK career platform game"></canvas>
 
         <div class="mobile-controls">
@@ -55,7 +55,7 @@
           <button data-key="right" type="button">Right</button>
         </div>
 
-        <div id="toast" class="toast show">
+        <div id="toast" role="status" class="toast show">
           <strong>Mission:</strong> Cross every milestone, collect the right skill gems, and convert blockers into progress.
         </div>
       </section>

@@ -135,3 +135,15 @@ h1 {color:#70dfff;font-size:clamp(36px,5vw,72px)}
 .mobile-controls button {touch-action:none}
 @media(pointer:coarse){.mobile-controls{display:flex}}
 @media(max-width:550px){.hud>div{min-width:0;flex:1 1 40%}.timeline-grid{grid-template-columns:1fr}.game-wrap{min-width:0}}
+@media(max-width:700px){
+  .shell{padding-top:8px}
+  .hero-card,.game-wrap{padding:12px}
+  .mission-panel,.eyebrow{display:none}
+  .subtitle,.cta,.hud,.controls button{font-size:13px}
+  .cta,.controls button,#restartBtn{padding:9px}
+  .hero-actions,.game-layout{margin-top:8px}
+  .hud>div{padding:5px;flex:1 1 38%}
+  .controls{gap:6px}
+  .mobile-controls{position:sticky;bottom:0;background:#0f1c30;padding:6px}
+}
+.game-wrap .toast{position:static;max-width:100%;margin-top:12px;min-height:86px;transform:none}

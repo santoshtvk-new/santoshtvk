@@ -1,4 +1,4 @@
-# Portfolio v2 · review branch
+# Portfolio v2
 
 ## Changes
 
@@ -20,6 +20,15 @@ Download the branch ZIP and extract it. Upload the contents of its inner folder 
 - Play using keyboard and touch. Leave the tab, resume, reload and restore. Check all 11 milestones.
 - Measure performance and accessibility on the deployed preview.
 
-## Remaining work
+## Release validation · 2 January 2027
 
-Full browser and device QA, bespoke stage artwork, audio, additional powers and project-specific interactive previews remain future work.
+Added sample interactions for the project gallery, scroll-driven timeline motion, stage wireframes, moving limbs, double jump and opt-in synthesized effects. Smaller screens show a closer camera. Mission messages sit below the controls.
+
+Local Chromium 131 with Playwright passed the following checks.
+
+- Both pages at 320, 390, 768, 1024 and 1440 pixels with no horizontal overflow or unexpected page errors.
+- Mobile menu and fragment targets, theme toggle, terminal navigation, all filters, sample interactions and six simulation outcomes.
+- Keyboard play, touch emulation, pause, checkpoint reload and audio toggle. Instrumented game physics reached the finish and restored each of 11 chapters from an isolated test state.
+- Automated axe WCAG 2 A/AA and 2.1 AA checks on both portfolio themes and the quest returned no violations in the scanned states.
+
+These were local tests. Physical devices, Safari, Firefox, hosting performance and production deployment were outside the tested environment. An automated scan cannot establish full accessibility conformance.

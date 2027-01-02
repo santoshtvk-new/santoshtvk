@@ -1,7 +1,40 @@
 ﻿(() => {
   const canvas = document.getElementById("game");
   const ctx = canvas.getContext("2d");
-  const W = canvas.width;
+  let W = canvas.width;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  function fitCanvas() {
+    W = canvas.width = innerWidth < 700 ? 720 : 1360;
+  }
+  fitCanvas();
+  window.addEventListener("resize", () => {
+    fitCanvas();
+    cameraX = Math.max(0, Math.min(world.width-W, player.x-W*.36));
+    render();
+  });
+
+  let audio, sound = false, boost = false, jumpHeld = false;
+  const audioButton = document.getElementById("audio");
+  audioButton.hidden = !window.AudioContext;
+  audioButton.onclick = () => {
+    audio ??= new AudioContext();
+    audio.resume();
+    sound = !sound;
+    audioButton.textContent = sound ? "Sound on" : "Sound off";
+    audioButton.setAttribute("aria-pressed", String(sound));
+    effect(520);
+  };
+  function effect(hz) {
+    if (!sound) return;
+    const osc = audio.createOscillator(), gain = audio.createGain(), t = audio.currentTime;
+    osc.frequency.setValueAtTime(hz,t);
+    osc.frequency.exponentialRampToValueAtTime(hz*1.7,t+.11);
+    gain.gain.setValueAtTime(.055,t);
+    gain.gain.exponentialRampToValueAtTime(.0001,t+.16);
+    osc.connect(gain).connect(audio.destination);
+    osc.start(t);
+    osc.stop(t+.17);
+  }
   const H = canvas.height;
 
   const scoreEl = document.getElementById("score");
@@ -324,7 +357,7 @@
 
   function reset() {
     setPaused(false);
-    shield = false;
+    boost = jumpHeld = shield = false;
     player.onGround = false;
     player.x = 70;
     player.y = 430;
@@ -369,6 +402,7 @@
 
   function collectMilestone(milestone) {
     if (milestone.done) { return; }
+    effect(440);
     milestone.done = true;
     score += 240;
     currentMilestone = milestone.name;
@@ -384,6 +418,7 @@
 
   function collectGem(gem) {
     if (gem.collected) { return; }
+    effect(800);
     gem.collected = true;
     collectedGems += 1;
     score += gem.score;
@@ -395,7 +430,13 @@
     if (gameOver || won) { return; }
     if (keys.left) { player.vx -= player.speed; player.facing = -1; }
     if (keys.right) { player.vx += player.speed; player.facing = 1; }
-    if (keys.jump && player.onGround) { player.vy = -player.jump; player.onGround = false; }
+    if (keys.jump && (player.onGround || (boost && !jumpHeld))) {
+      boost = player.onGround;
+      player.vy = -player.jump;
+      player.onGround = false;
+      effect(boost ? 210 : 310);
+    }
+    jumpHeld = keys.jump;
 
     player.vx = Math.max(-player.maxV, Math.min(player.maxV, player.vx));
     player.vy += world.gravity;
@@ -456,7 +497,7 @@
 
     if (player.x > world.width - 250) {
       won = true;
-      updateHud();
+      effect(650);
       score += 1000;
       updateHud();
       showToast("<strong>Quest complete</strong><br><small>From embedded systems to enterprise automation, AI curiosity, and Pynfinity. Return to the portfolio to continue the story.</small>");
@@ -476,12 +517,12 @@
     ctx.fillStyle = grad;
     ctx.fillRect(0,0,W,H);
     ctx.save();
-    const offset = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : cameraX;
+    const offset = reduced.matches ? 0 : cameraX;
     for (let i=0;i<110;i++) {
       ctx.fillStyle = i%4 ? "#ffffff99" : "#ffdf83";
       ctx.fillRect((i*113+W-offset*.06)%W, (i*i*31)%360,2,2);
     }
-    const sun = W*.76-offset*.035;
+    const sun = W*.84-offset*.016;
     ctx.fillStyle = "#ffdb88";
     for (let y=-74;y<74;y+=8) {
       const w = Math.sqrt(5476-y*y);
@@ -498,6 +539,30 @@
         for(let j=0;j<7;j++) ctx.fillRect(x+9,y+j*16+8,12+(i*j)%43,3);
       }
     }
+    // Each stage projects a different wireframe landmark onto the skyline.
+    const shapes = [[1,1,1],[2,1,.2],[1,2,.45],[1.6,1,.7],[.35,2,.35],
+      [2,.45,1],[1,1,.25],[.7,1.6,.25],[1.5,.6,.5],[.8,1.8,.8],[1,1,1],[1.8,1,.45]];
+    const labels = ["START","ICSE","EEE","CRM","PLC","SIM","RTOS","AUDIO","QA","SQL","ML","PY"];
+    const [sx,sy,sz] = shapes[stage];
+    const angle = .48 + offset*.001;
+    ctx.translate(W*.24,132);
+    ctx.strokeStyle = "#75edff99";
+    ctx.lineWidth = 1.6;
+    for (let j=-2;j<=2;j++) {
+      ctx.beginPath();
+      for (let i=0;i<=4;i++) {
+        const x = (i===1 || i===2 ? 42 : -42)*sx;
+        const z = (i===2 || i===3 ? 42 : -42)*sz;
+        const depth = z*Math.cos(angle)-x*Math.sin(angle);
+        const scale = 360/(360-depth);
+        ctx.lineTo((x*Math.cos(angle)+z*Math.sin(angle))*scale,(j*19*sy+depth*.27)*scale);
+      }
+      ctx.stroke();
+    }
+    ctx.fillStyle="#e1faff";
+    ctx.font="bold 20px monospace";
+    ctx.textAlign="center";
+    ctx.fillText(labels[stage],0,7);
     ctx.restore();
   }
 
@@ -595,9 +660,11 @@
     const y = player.y;
     if (player.invincible > 0 && Math.floor(player.invincible / 6) % 2 === 0) { return; }
 
+    const stride = reduced.matches ? 0 : player.onGround ?
+      Math.sin(player.x*.13)*Math.min(7,Math.abs(player.vx)*2) : 7;
     ctx.fillStyle = "#1f2937";
-    roundRect(x + 4, y + player.h - 8, 16, 10, 4, true, false);
-    roundRect(x + 26, y + player.h - 8, 16, 10, 4, true, false);
+    roundRect(x + 4 - stride, y + player.h - 8 - Math.max(0,stride), 16, 10, 4, true, false);
+    roundRect(x + 26 + stride, y + player.h - 8 + Math.min(0,stride), 16, 10, 4, true, false);
 
     ctx.fillStyle = "#2563eb";
     roundRect(x + 8, y + 34, 30, 34, 8, true, false);
@@ -612,9 +679,9 @@
     ctx.lineCap = "round";
     ctx.beginPath();
     ctx.moveTo(x + 10, y + 46);
-    ctx.lineTo(x - 2, y + 54);
+    ctx.lineTo(x - 2, y + 54 + stride);
     ctx.moveTo(x + 36, y + 46);
-    ctx.lineTo(x + 48, y + 52);
+    ctx.lineTo(x + 48, y + 52 - stride);
     ctx.stroke();
 
     ctx.save();
@@ -731,7 +798,8 @@
   }
 
   document.addEventListener("keydown", (event) => {
-    if (event.code === "Space" && event.target.tagName === "BUTTON") return;
+    if (event.code === "Space" && event.target.tagName === "BUTTON" && event.target.matches(":focus-visible")) return;
+    if (["ArrowLeft","ArrowRight"].includes(event.code)) event.preventDefault();
     setKeyState(event.code, true);
     if (["ArrowUp", "KeyW", "Space"].includes(event.code)) { event.preventDefault(); }
   });

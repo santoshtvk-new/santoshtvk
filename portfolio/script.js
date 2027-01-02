@@ -254,6 +254,59 @@ function renderSpotlight(project) {
   }
 }
 
+function projectPreview(project) {
+  const box = createElement("details", "preview");
+  box.appendChild(createElement("summary", "", "Try a sample"));
+  const output = createElement("pre", "");
+  output.setAttribute("aria-live", "polite");
+  const action = (name, callback) => {
+    const button = createElement("button", "", name);
+    button.onclick = callback;
+    box.appendChild(button);
+  };
+  if (project.index === "01") {
+    for (const [topic, snippet] of Object.entries({
+      Lists: "squares = [x*x for x in range(4)]\n# [0, 1, 4, 9]",
+      Pytest: "def test_total():\n    assert sum([2, 3]) == 5",
+      Pandas: 'df.groupby("team").size()'
+    })) action(topic, () => output.textContent = snippet);
+  } else if (project.index === "02") {
+    const log = [];
+    for (const label of ["Open", "Search", "Save"]) action(label, () => {
+      if (log.length < 8) log.push(label);
+      output.textContent = log.join(" → ");
+    });
+    action("Replay", async () => {
+      const snapshot = log.slice();
+      box.querySelectorAll("button").forEach(b => b.disabled = true);
+      output.textContent = snapshot.length ? "" : "Record a step first.";
+      for (const step of snapshot) {
+        output.textContent += "✓ " + step + "\n";
+        await new Promise(resolve => setTimeout(resolve, 350));
+      }
+      box.querySelectorAll("button").forEach(b => b.disabled = false);
+    });
+    action("Clear", () => { log.length = 0; output.textContent = ""; });
+  } else if (project.index === "03") {
+    const input = document.createElement("input");
+    input.setAttribute("aria-label", "Find numbers in text");
+    input.maxLength = 120;
+    input.value = "12 passed, 3 failed";
+    input.oninput = () => output.textContent = "Matches for /\\d+/g\n" +
+      (input.value.match(/\d+/g) || ["None"]).join(", ");
+    input.oninput();
+    box.appendChild(input);
+  } else if (project.index === "04") {
+    for (const id of [42,99]) action("GET /jobs/" + id, () => {
+      output.textContent = id === 42 ? 'Mock 200 OK\n{"state":"done"}' : 'Mock 404\n{"error":"Unknown job"}';
+    });
+  } else {
+    box.appendChild(createProjectLink(project.href, "Start chapter one →", "project-link"));
+  }
+  box.appendChild(output);
+  return box;
+}
+
 function renderProjects(filter = "all") {
   const filtered =
     filter === "all"
@@ -274,6 +327,7 @@ function renderProjects(filter = "all") {
     article.appendChild(createList(project.highlights, "project-highlights"));
     article.appendChild(createTagList(project.tags, "project-tags"));
 
+    article.appendChild(projectPreview(project));
     const link = createProjectLink(project.href, "Open project", "project-link");
     if (link) {
       article.appendChild(link);
@@ -424,6 +478,7 @@ function syncDesktopNav() {
 
 function setMenuState(isOpen) {
   document.body.classList.toggle("offcanvas-open", isOpen);
+  offcanvas.inert = !isOpen;
   offcanvas.classList.toggle("is-open", isOpen);
   offcanvas.setAttribute("aria-hidden", String(!isOpen));
   menuButton.setAttribute("aria-expanded", String(isOpen));
@@ -431,11 +486,13 @@ function setMenuState(isOpen) {
 }
 
 function closeMenu() {
+  if (offcanvas.contains(document.activeElement)) menuButton.focus();
   setMenuState(false);
 }
 
 function openMenu() {
   setMenuState(true);
+  closeMenuButton.focus();
 }
 
 function bindEvents() {
